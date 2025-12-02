@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 class CustomInput extends StatelessWidget {
   final String text;
@@ -18,44 +18,21 @@ class CustomInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 4),
-          child: Text(
-            label,
-            style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: Color(0xff333333)),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: TextField(
+        controller: controller,
+        obscureText: isPassword,
+        keyboardType: keyboardType,
+        decoration: InputDecoration(
+          labelText: label,
+          hintText: text,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
           ),
         ),
-        Container(
-          margin: const EdgeInsets.symmetric(vertical: 8),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
-              color: const Color(0xFFF0F0F0),
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF000000),
-                  offset: const Offset(0, 2),
-                  blurRadius: 4,
-                )
-              ]),
-          child: EditableText(
-            controller: controller,
-            focusNode: FocusNode(),
-            style: const TextStyle(fontSize: 16, color: Color(0xff000000)),
-            cursorColor: const Color(0xff3333FF),
-            backgroundCursorColor: const Color(0xff3333FF),
-            keyboardType: keyboardType,
-            obscureText: isPassword,
-            maxLines: 1,
-          ),
-        )
-      ],
+      ),
     );
   }
 }
+

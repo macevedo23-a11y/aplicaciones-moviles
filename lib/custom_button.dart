@@ -1,6 +1,6 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
-class  CustomButton extends StatelessWidget {
+class CustomButton extends StatelessWidget {
   final String texto;
   final VoidCallback? onPressed;
   final Color? colorFondo;
@@ -11,7 +11,7 @@ class  CustomButton extends StatelessWidget {
     required this.texto,
     this.onPressed,
     this.colorFondo = const Color(0xFF3333FF),
-    this.colorTexto = const Color(0xFFFFFFFF),
+    this.colorTexto = Colors.white,
   });
 
   @override
@@ -23,13 +23,6 @@ class  CustomButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: colorFondo,
           borderRadius: BorderRadius.circular(8),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF000000).withOpacity(0.2),
-              offset: const Offset(0, 4),
-              blurRadius: 6,
-            ),
-          ],
         ),
         child: Text(
           texto,
